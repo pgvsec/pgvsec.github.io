@@ -4,32 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Steady states of gene networks | Prateek Gupta</title>
-  <meta name="description" content="A graph neural network that predicts the steady states of gene regulatory networks by composing predictions for their feedback modules.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="page">
+  <p><a href="../">&larr; Prateek Gupta</a></p>
 
-<header class="topbar">
-  <a class="home" href="../">Prateek Gupta</a>
-  <nav aria-label="Main">
-    <a href="../#research" aria-current="page">Research</a>
-    <a href="../#publications">Publications</a>
-    <a href="../#experience">Experience</a>
-  </nav>
-</header>
+  <h1>Predicting the steady states of gene regulatory networks from their building blocks</h1>
+  <div class="byline"><b>Prateek Gupta</b>, Shourya Verma, and others</div>
+  <div class="byline muted">In preparation</div>
 
-<main>
-  <div class="page-head">
-    <div class="status">Machine learning. Manuscript in preparation.</div>
-    <h1>Predicting the steady states of gene networks from their building blocks</h1>
-    <p class="lede">A cell's possible fates are the stable steady states of its gene regulatory network. We built a graph neural network that learns the steady states of small feedback modules and puts them together to predict those of larger networks it was never trained on.</p>
-  </div>
+  <p style="margin-top:18px">A cell's possible fates are the stable steady states of its gene regulatory network. We built a graph neural network that learns the steady states of small feedback modules and combines them to predict the steady states of larger networks it was never trained on.</p>
 
-  <figure class="figure fig">
-    <div class="canvas">
+  <figure class="fig">
+    <div class="wide-scroll">
       <svg viewBox="0 0 1040 430" role="img" aria-label="Four-step schematic: a gene network, its split into feedback modules, a learned map for one module under an upstream input, and the composition of module steady states into network steady states.">
         <defs>
           <marker id="act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
@@ -132,19 +121,17 @@
         <text x="770" y="392" class="small">counts do not simply multiply.</text>
       </svg>
     </div>
-    <div class="scroll-hint">Swipe sideways to see the whole figure.</div>
-    <figcaption><b>Figure 1.</b> The method in four steps. (1) A gene regulatory network. (2) Every network splits uniquely into feedback modules, its strongly connected components (SCCs), linked by one-way signals. (3) A single learned map predicts the steady states of one module, given the constant input it receives from upstream. (4) The module predictions are combined exactly, in the order the signals flow, to give the steady states of the whole network.</figcaption>
+    <figcaption>The method in four steps. (1) A gene regulatory network. (2) Every network splits uniquely into feedback modules, its strongly connected components (SCCs), linked by one-way signals. (3) A single learned map predicts the steady states of one module, given the constant input it receives from upstream. (4) The module predictions are combined exactly, in the order the signals flow, to give the steady states of the whole network.</figcaption>
   </figure>
 
-  <div class="prose">
-    <h2>The problem</h2>
+  <h3>The problem</h3>
     <p>The stable steady states of a gene regulatory network correspond to the cell types it can produce, and the unstable ones mark the boundaries between them. Finding all of them means solving a large system of nonlinear equations, and for standard solvers the cost grows exponentially with the number of genes. This makes it hard to ask the questions that matter for biology and medicine, such as how a mutation or a drug would change which fates are available to a cell.</p>
 
-    <h2>The idea</h2>
+    <h3>The idea</h3>
     <p>Any directed network can be split into strongly connected components: groups of genes in which every gene can influence every other. All feedback lives inside these modules, and between modules signals only flow one way. At a steady state, an upstream module therefore acts on the module below it as a constant input. This has two exact consequences. The steady states of the whole network can be built module by module, in the order the signals flow. And a steady state of the network is stable exactly when each module is stable at its own part of it.</p>
     <p>What does not follow simply is how many steady states each module has. A strong enough input from upstream can push a module across a bifurcation and create or remove steady states. That is the part we learn: one map that takes a module and its input and returns the module's steady states and their stability. Putting the modules together is exact bookkeeping, not learned.</p>
 
-    <h2>Building theory into the model</h2>
+    <h3>Building theory into the model</h3>
     <p>The network is trained only on single modules, under a range of inputs, so it has to learn reusable parts rather than memorize whole networks. Known results about gene networks are built into both the training data and the model:</p>
     <ul>
       <li>Thomas's rules, proved by Soulé and by Snoussi and Gouzé, link the kinds of feedback loops in a circuit to the behaviors it can have. We balance the training circuits across these feedback classes and use the rules as constraints on the predictions.</li>
@@ -152,17 +139,10 @@
       <li>Every training label contains all steady states, stable and unstable, and we check its completeness with a topological index condition.</li>
     </ul>
 
-    <h2>Where it stands</h2>
+    <h3>Where it stands</h3>
     <p>We test the model on networks larger than any in its training set and on circuit wirings it never saw, and compare it with an otherwise identical network that does not use the decomposition. The results will appear in the manuscript, which is in preparation with Shourya Verma.</p>
-    <p class="note">This project grew out of the <a href="autoencoder.html">dynamics-preserving autoencoder</a>, which needs to know a network's steady states to keep them intact in its latent space.</p>
-  </div>
-
-  <nav class="pager" aria-label="More projects">
-    <a href="../#research">All projects</a>
-    <a href="autoencoder.html">Next: simulating cell populations</a>
-  </nav>
-</main>
-
-<footer>Prateek Gupta, Purdue University.</footer>
+    <p class="muted">This project grew out of the <a href="autoencoder.html">dynamics-preserving autoencoder</a>, which needs to know a network's steady states to keep them intact in its latent space.</p>
+</div>
+<footer>Results will be posted when the manuscript is out.</footer>
 </body>
 </html>

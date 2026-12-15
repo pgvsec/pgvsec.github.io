@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thrombosis modelling in stenosed arteries | Prateek Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="page">
+  <p><a href="../">&larr; Prateek Gupta</a></p>
+
+  <h1>Thrombosis modelling in stenosed arteries</h1>
+  <div class="byline"><b>Prateek Gupta</b>, R. Kumar, S. Panda, M. Riyan</div>
+  <div class="byline muted">Fluid Mechanics and Fluid Power (FMFP), Springer Nature Singapore, 2022, pp. 633–642. Work done at the Department of Aerospace Engineering, IIT Kanpur, with Prof. Rakesh Kumar.</div>
+
+  <p style="margin-top:18px">When an artery narrows (a stenosis), the flow speeds up through the throat and breaks into recirculating eddies just downstream. Blood that gets trapped in those eddies stays there longer, and blood cells that pass through the throat see very high shear. Both are linked to clotting. I built two ways of predicting where clots form in ANSYS Fluent, using user-defined functions (C) and Scheme scripts to run the simulations.</p>
+
+  <figure>
+    <img src="../images/thrombosis-fields.jpg" alt="Passive scalar concentration (top) and velocity magnitude (bottom) in a straight artery with a 75 percent stenosis">
+    <figcaption>Straight artery with a 75% stenosis at Re = 1000. Top: concentration of a passive tracer, which stands in for how long the blood has been there. Bottom: velocity. The jet leaving the throat breaks into eddies downstream.</figcaption>
+  </figure>
+
+  <h3>Residence-time model (Eulerian)</h3>
+  <p>A massless tracer is injected everywhere at every time step, so its local concentration tracks how long the fluid has been in that region. Cells where it passes a threshold are turned solid, which feeds the growing clot back into the flow. To stop clots appearing as floating islands, which would not have a wall to grow from, each step runs a depth-first search over the clotted cells and skips the update if it finds an isolated clot.</p>
+
+  <figure>
+    <img src="../images/thrombosis-clot-straight.jpg" alt="Seven snapshots of clot growth in a straight stenosed artery">
+    <figcaption>Clot growth in the straight artery with a constant inlet velocity, panels (a) to (g) in time. The clot starts at the wall next to the stenosis and spreads into the region the eddies occupied.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../images/thrombosis-clot-bifurcation.jpg" alt="Nine snapshots of clot growth in a bifurcated coronary artery model" style="max-width:620px">
+    <figcaption>Idealized left coronary artery bifurcation with a stenosis in all three branches (left main, LAD and LCx). Clotted cells are black; time runs left to right and top to bottom.</figcaption>
+  </figure>
+
+  <h3>Blood-damage model (Lagrangian)</h3>
+  <p>Here I followed individual blood cells along their paths and integrated the shear stress they feel over time into a blood damage index, using a formulation that accounts for each cell's past loading. Cells that pass close to the wall at the throat accumulate the most damage, and with a pulsatile inlet, cells released at systole are damaged most.</p>
+
+  <figure>
+    <img src="../images/thrombosis-particles.jpg" alt="Velocity field with three recirculation zones and particle trajectories through the stenosis">
+    <figcaption>Top: velocity field with three recirculation zones, R1 to R3. Bottom: paths of 28 particles released at the inlet (axes in metres).</figcaption>
+  </figure>
+
+  <h3>What I learned</h3>
+  <p>The residence-time model is simple and avoids modelling the whole coagulation cascade, but tracer builds up quickly next to every wall, so it also predicts clots where there is no stenosis. Combining the residence-time and shear-history pictures is the natural next step.</p>
+</div>
+<footer>Figures from my project report at IIT Kanpur (May 2023).</footer>
+</body>
+</html>
