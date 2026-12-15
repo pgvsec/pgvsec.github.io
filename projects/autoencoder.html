@@ -13,21 +13,40 @@
 
   <h1>Solving high-dimensional population balance equations via dynamics-preserving autoencoders</h1>
   <div class="byline"><b>Prateek Gupta</b>, Shourya Verma, Ananth Grama, Doraiswami Ramkrishna</div>
-  <div class="byline muted">bioRxiv, 2026</div>
-  <div class="links-row"><a href="https://doi.org/10.64898/2026.08.09.743783">preprint</a></div>
-
-  <!-- FIGURE: main schematic from the preprint goes here -->
+  <div class="byline muted">bioRxiv, 2026. Prateek Gupta and Shourya Verma contributed equally.</div>
+  <div class="links-row"><a href="https://doi.org/10.64898/2026.08.09.743783">preprint</a><a href="https://github.com/shouryaverma/HighDimPBE">code</a></div>
 
   <h3>The problem</h3>
-    <p>Population balance equations describe how a population of cells is spread over a space of internal states, and how that spread changes as cells respond to signals, divide and die. For immune cells such as macrophages, the internal state includes many genes and proteins at once. Solving the equation directly on a grid in that many dimensions is out of reach, because the number of grid points grows exponentially with the number of dimensions.</p>
+  <p>A population balance equation tracks how a population of cells is spread over the space of its internal states, and how that spread changes as cells respond to signals and die. For macrophages, the internal state is the expression of a whole gene regulatory network. Ours has 12 genes, each with an mRNA and a protein level, so a cell is a point in 24 dimensions. A grid over 24 dimensions is hopeless, and a particle method still has to integrate all 24 equations for every particle at every step.</p>
 
-    <h3>The approach</h3>
-    <p>In practice cells settle near a few stable states, so the population occupies a much smaller region of that space. An autoencoder can learn coordinates for this region. A generic autoencoder, however, may distort or merge the stable states, and those are exactly what decide a cell's fate. Ours is built to keep the qualitative dynamics of the gene regulatory network, including its stable states and multistability.</p>
-    <p>In the latent space, the drift and diffusion of the reduced population balance equation are constructed from the original mechanistic model, so each term keeps a biological meaning. We solve the reduced equation with a stochastic Lagrangian particle method, in which each particle follows a stochastic differential equation, and decode the result back to the original genes and proteins.</p>
+  <figure>
+    <img src="../images/ae_grn.jpg" alt="The 12-gene macrophage polarization network, split into an M1 module and an M2 module drawing on a shared resource pool">
+    <figcaption><b>Figure 1A from the paper.</b> The gene regulatory network: 12 genes split into an M1 module (STAT1, NF&kappa;B, IRF5, HIF1&alpha;, IL-1&beta;) and an M2 module (STAT6, JMJD3, IRF4, KLF4, PPAR&gamma;, STAT3, IL-10), coupled by mutual repression and drawing on a shared pool of transcriptional resources.</figcaption>
+  </figure>
 
-    <h3>What it allows</h3>
-    <p>We apply the framework to macrophage polarization under cytokine signals. Because the drift comes from the mechanistic model, perturbations such as gene knockouts can be simulated directly, which turns the model into a tool for virtual screening of interventions. The aim is a population model that is fast enough to use and still interpretable, and that can be connected to single-cell genomic data.</p>
+  <h3>The approach</h3>
+  <p>Cells do not spread over that whole space. They settle near a few stable states, so the population sits on a much smaller set, and an autoencoder can learn coordinates for it. The catch is that a standard autoencoder optimises reconstruction and will happily distort or merge those stable states, which are exactly what decides a cell's fate.</p>
+  <p>We therefore train a SINDy autoencoder with two extra loss terms. One pins the learned dynamics so that their velocity vanishes at the encoded positions of the network's steady states, computed beforehand from the mechanistic model. The other pushes M1-like and M2-like steady states apart in the latent space, so the two fates cannot collapse into one region. Alongside them, a sparse polynomial library gives latent equations simple enough to read.</p>
+
+  <figure>
+    <img src="../images/ae_pipeline.jpg" alt="Training pipeline: the GRN simulator feeds trajectories and steady states to an encoder, a sparse polynomial dynamics model and a decoder">
+    <figcaption><b>Figure 1C from the paper.</b> The pipeline. Trajectories and steady states from the gene network simulator train an encoder into five latent dimensions, a sparse polynomial model of the latent dynamics, and a decoder conditioned on the cytokine inputs. Seven loss terms are trained together, including the fixed-point pinning and phenotype separation terms.</figcaption>
+  </figure>
+
+  <p>The population is then simulated in the latent space with a stochastic particle method, each particle following a stochastic differential equation, and decoded back to the 24 genes and proteins. The noise is not fitted: the diffusion comes from the chemical Langevin equation, computed analytically from the network's own kinetic rates.</p>
+
+  <h3>What we found</h3>
+  <ul class="plain">
+    <li><b>Five latent dimensions work; more do not.</b> At five dimensions the reduced model reproduces the bifurcation structure of the 24-dimensional network in 93.1% of input conditions (81 of 87), against 74% at three dimensions and 23% at six. Bigger latent spaces give the sparse fit more room to match local velocities while losing the global fixed-point structure.</li>
+    <li><b>Steady states come back almost exactly.</b> Mean R&sup2; of 0.9998 across all 24 variables over 1344 stable steady states.</li>
+    <li><b>The population splits on its own.</b> Under equal pro- and anti-inflammatory signals, a single cloud of cells separates into M1-like and M2-like clusters, and the marker distributions go from one peak to two.</li>
+    <li><b>Memory survives the reduction.</b> Sweeping the cytokine input up and then back down, the population does not retrace its path: it stays on its current branch until the switching threshold is crossed. That hysteresis is the population-level signature of bistability.</li>
+    <li><b>Knockouts behave as expected.</b> Removing IRF4 pushes the population toward M1, removing IRF5 pushes it toward M2, and removing both gives a more restricted response set by what is left of the network.</li>
+  </ul>
+
+  <h3>Why it matters</h3>
+  <p>Earlier machine-learning approaches to this problem infer the coefficients of the population equation straight from data. Without time-resolved measurements that inference is ill-posed, and the fitted coefficients, often splines or radial basis functions, carry no kinetic meaning. Here the mechanism stays in the model: the diffusion comes from the kinetics, the attractors are pinned to those of the original network, and a knockout is simulated by editing the network rather than refitting anything.</p>
 </div>
-<footer></footer>
+<footer>Figures from the preprint.</footer>
 </body>
 </html>

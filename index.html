@@ -60,20 +60,20 @@
     </div>
     <div class="body">
       <a class="title" href="projects/gnn.html">Predicting the steady states of gene regulatory networks from their building blocks</a>
-      <div class="authors"><b>Prateek Gupta</b>, Shourya Verma, and others</div>
-      <div class="venue">In preparation</div>
+      <div class="venue">Work in progress</div>
       <div class="plinks"><a href="projects/gnn.html">project page</a></div>
       <p>We split a gene network into its feedback modules, learn the steady states of one module at a time with a graph neural network, and combine them exactly to get the steady states of networks larger than anything seen in training.</p>
     </div>
   </div>
 
   <div class="paper">
+    <div class="thumb"><a href="projects/autoencoder.html"><img src="images/thumb-autoencoder.jpg" alt="Training pipeline of the dynamics-preserving autoencoder"></a></div>
     <div class="body">
       <a class="title" href="projects/autoencoder.html">Solving high-dimensional population balance equations via dynamics-preserving autoencoders</a>
-      <div class="authors"><b>Prateek Gupta</b>, Shourya Verma, Ananth Grama, Doraiswami Ramkrishna</div>
+      <div class="authors"><b>Prateek Gupta</b>*, Shourya Verma*, Ananth Grama, Doraiswami Ramkrishna <span class="muted">(*equal contribution)</span></div>
       <div class="venue">bioRxiv, 2026</div>
-      <div class="plinks"><a href="https://doi.org/10.64898/2026.08.09.743783">preprint</a><a href="projects/autoencoder.html">project page</a></div>
-      <p>An autoencoder that keeps a gene network's stable states lets us solve the population balance equation for macrophages in a few latent dimensions instead of the full gene space, and simulate knockouts there.</p>
+      <div class="plinks"><a href="https://doi.org/10.64898/2026.08.09.743783">preprint</a><a href="https://github.com/shouryaverma/HighDimPBE">code</a><a href="projects/autoencoder.html">project page</a></div>
+      <p>A 12-gene macrophage network has 24 state variables, too many to solve a population balance equation over. An autoencoder trained to keep the network's attractors intact reduces it to five, where the population can be simulated and knockouts tested.</p>
     </div>
   </div>
 
@@ -94,7 +94,7 @@
       <a class="title" href="projects/ellipse.html">Effect of confinement on flow around a rotating elliptic cylinder in laminar flow regime</a>
       <div class="authors"><b>Prateek Gupta</b>, S. Panda, A. K. Sahu, D. Kumar</div>
       <div class="venue">ASME Journal of Fluids Engineering, 2023</div>
-      <div class="plinks"><a href="https://doi.org/10.1115/1.4062361">paper</a><a href="projects/ellipse.html">project page</a></div>
+      <div class="plinks"><a href="https://asmedigitalcollection.asme.org/fluidsengineering/article-abstract/145/10/101301/1163572/Effect-of-Confinement-on-Flow-Around-a-Rotating">paper</a><a href="projects/ellipse.html">project page</a></div>
       <p>Walls close to a spinning cylinder wipe out its vortex street, favour autorotation, and in one case trap a vortex above the cylinder that never sheds.</p>
     </div>
   </div>
