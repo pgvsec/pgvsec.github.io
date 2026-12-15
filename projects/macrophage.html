@@ -16,13 +16,21 @@
   <div class="byline muted">Processes 14(5), 790, 2026</div>
   <div class="links-row"><a href="https://doi.org/10.3390/pr14050790">paper</a><a href="https://github.com/pgvsec/processes_codes">code</a></div>
 
-  <!-- FIGURES: arginine network schematic and population results from the paper go here -->
+  <figure>
+    <img src="../images/arginine.jpg" alt="Arginine metabolism in a macrophage: L-arginine enters through CAT transporters and is split between iNOS and Arg1">
+    <figcaption><b>Figure 1 from the paper.</b> (a) L-arginine enters the cell through the CAT-1 and CAT-2 transporters and is then metabolised by two competing enzymes: iNOS, which makes nitric oxide and citrulline for host defence, and Arg1, which makes ornithine for tissue repair. (b) The six-species sub-network I model.</figcaption>
+  </figure>
 
   <h3>The question</h3>
     <p>Macrophages arriving in a wound take on roles that range from killing microbes to rebuilding tissue. A healthy wound needs both, in the right order. In chronic wounds this balance fails, and cells linger in an inflammatory state. We asked what makes an individual cell commit firmly to one role, and how that commitment produces the mix of cell types seen in a wound.</p>
 
     <h3>The model</h3>
     <p>Each cell is described by six quantities: the levels of the arginine transporter CAT, of the enzymes iNOS and Arg1, and of intracellular arginine, nitric oxide and ornithine. The two enzymes compete for the same arginine pool. Following Ramkrishna's cybernetic framework, cells have a finite capacity for making and running enzymes, and control variables decide how much of it goes to each branch. We compared a baseline model without this allocation, a cybernetic model with it, and an ultrasensitive version with a sharper allocation rule.</p>
+
+  <figure>
+    <img src="../images/bistability.jpg" alt="Particle cloud splitting into two clusters, and the iNOS distribution becoming bimodal">
+    <figcaption><b>Figure 8 from the paper.</b> Under conflicting cytokine signals, an initially single cloud of cells (left, iNOS against Arg1 over time) splits into two separated clusters: one iNOS-high, one Arg1-high. On the right, the distribution of iNOS across the population turns from one peak into two.</figcaption>
+  </figure>
 
     <h3>What we found</h3>
     <ul>

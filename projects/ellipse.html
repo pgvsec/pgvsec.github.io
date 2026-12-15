@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A rotating elliptic cylinder in a channel | Prateek Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="page">
+  <p><a href="../">&larr; Prateek Gupta</a></p>
+
+  <h1>Effect of confinement on flow around a rotating elliptic cylinder</h1>
+  <div class="byline"><b>Prateek Gupta</b>, Sibasish Panda, Akhilesh K. Sahu, Deepak Kumar</div>
+  <div class="byline muted">ASME Journal of Fluids Engineering 145(10), 101301, 2023. Work done at NIT Rourkela.</div>
+
+  <p style="margin-top:18px">A thin elliptic cylinder spinning in a flow sheds vortices from both of its edges. We asked what happens when you put walls close on either side. The question matters for flow control, and because such a cylinder can be made to spin on the flow alone, with no motor, which is called autorotation.</p>
+
+  <p>We solved the two-dimensional incompressible flow in ANSYS Fluent, rotating the cylinder with a sliding mesh, over Reynolds numbers 50 to 150, rotation rates 0.5 to 2 and blockage ratios from 1/8 to 1/2.</p>
+
+  <figure>
+    <img src="../images/ellipse_vorticity.jpg" alt="Far-field vorticity contours at four blockage ratios, showing vortex streets that fade as the walls close in">
+    <figcaption><b>Figure 9 from the paper.</b> Vorticity downstream of the cylinder at Reynolds number 150 and rotation rate 0.5, for blockage ratios (a) 1/8, (b) 1/6, (c) 1/4 and (d) 1/2. As the walls close in, the shed vortices merge with the vorticity of the wall layers, and by 1/2 the wake has no distinct vortices left.</figcaption>
+  </figure>
+
+  <h3>What we found</h3>
+  <ul class="plain">
+    <li><b>Confinement delays shedding but never stops it.</b> Even at the tightest blockage, vortices still form, because the flow separates sharply at the cylinder's edges. What changes is what happens downstream: the shed vortices merge into the wall shear layers, so the far wake is left featureless.</li>
+    <li><b>A hovering vortex that never leaves.</b> At high rotation rates a vortex can sit above the cylinder instead of being shed. These have been reported before, but they always shed eventually. In one case here, at Reynolds number 50, blockage 1/2 and rotation rate 2, it never does: the lift signal repeats identically over 30 rotations. We think the vorticity that the hovering vortex loses each half cycle is exactly replaced by the vorticity the advancing edge brings in.</li>
+    <li><b>Confinement helps autorotation.</b> Positive mean torque, which means the flow can keep the cylinder spinning by itself, appeared at Reynolds number 100, where earlier unconfined studies found none.</li>
+    <li><b>Drag rises with blockage; lift does not.</b> Lift depends on a competition between an attractive component from shear near the body and a repulsive one from the wake being pushed away by the walls, so it goes up or down depending on which wins.</li>
+  </ul>
+
+  <h3>Related earlier work</h3>
+  <p>Before this, I studied steady flow of non-Newtonian power-law fluids past an elliptic cylinder held at an angle to the flow, as part of my undergraduate work: P. Gupta, D. Kumar, A. K. Sahu, <i>Recent Trends in Fluid Dynamics Research</i>, Springer, 2022, pp. 63–74.</p>
+</div>
+<footer>Figures from the paper.</footer>
+</body>
+</html>
