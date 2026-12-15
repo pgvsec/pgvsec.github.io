@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power-law fluids past an inclined elliptic cylinder | Prateek Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="page">
+  <p><a href="../">&larr; Prateek Gupta</a></p>
+
+  <h1>Steady flow of power-law fluids past an inclined elliptic cylinder</h1>
+  <div class="byline"><b>Prateek Gupta</b>, Deepak Kumar, Akhilesh K. Sahu</div>
+  <div class="byline muted">Recent Trends in Fluid Dynamics Research, Lecture Notes in Mechanical Engineering, Springer, 2022, pp. 63&ndash;74. Work done at NIT Rourkela.</div>
+
+  <p style="margin-top:18px">Many fluids handled in chemical and food processing are not Newtonian: paints, inks, greases and foodstuffs thin or thicken as you shear them. Flow past an elliptic cylinder had been studied in detail for Newtonian fluids at various angles, and for non-Newtonian fluids with the cylinder square to the flow, but not for a non-Newtonian fluid past a cylinder set at an angle. That was the gap we filled.</p>
+
+  <p>We solved the steady two-dimensional flow in ANSYS Fluent for a thin cylinder (aspect ratio 0.2) at angles of attack from 0&deg; to 90&deg;, Reynolds numbers 5 to 40, and power-law indices from 0.4 (strongly shear-thinning) to 1.6 (shear-thickening).</p>
+
+  <figure>
+    <img src="../images/plaw_streamlines.jpg" alt="Grid of streamline patterns around the cylinder at three power-law indices and five angles of attack">
+    <figcaption><b>Figure 3 from the paper.</b> Streamlines around the cylinder at Reynolds number 5. Columns are the power-law index (shear-thinning 0.4, Newtonian 1.0, shear-thickening 1.6); rows are the angle of attack from 0&deg; to 90&deg;. Standing vortices appear behind the cylinder as it is turned side-on, and appear sooner in the shear-thickening fluid.</figcaption>
+  </figure>
+
+  <h3>What we found</h3>
+  <ul class="plain">
+    <li><b>Separation starts earlier in a shear-thickening fluid.</b> At Reynolds number 5 and 60&deg;, a vortex is already visible at index 1.6 but not at 0.4 or 1.0. The reason is the viscosity: shear rate is highest at the cylinder surface, so in a shear-thinning fluid the viscosity there is lowest, and it is viscous resistance that makes the flow separate.</li>
+    <li><b>Turning the cylinder changes how it is held back.</b> Head-on it behaves like a streamlined body: friction dominates the drag. Turning it side-on makes it blunt, the pressure drop across it rises sharply, and form drag takes over. Drag grows steadily with angle in every case.</li>
+    <li><b>Which fluid gives more drag depends on the Reynolds number.</b> At Reynolds number 5, drag goes up as the fluid gets more shear-thinning; at 40 the ordering reverses. At 10 the behaviour switches part-way through the angle range.</li>
+    <li><b>Lift peaks at a critical angle, then stalls.</b> Lift rises to a maximum between 30&deg; and 45&deg;, after which the boundary layer detaches at both edges and lift falls away. Shear-thinning fluids give more lift at any angle, because they separate less readily.</li>
+  </ul>
+
+  <p>I later returned to this geometry with the cylinder <a href="ellipse.html">rotating in a confined channel</a>.</p>
+</div>
+<footer>Figure from the paper.</footer>
+</body>
+</html>

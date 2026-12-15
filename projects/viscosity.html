@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk viscosity of nitrogen from molecular dynamics | Prateek Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="page">
+  <p><a href="../">&larr; Prateek Gupta</a></p>
+
+  <h1>Bulk viscosity of dilute nitrogen gas from equilibrium molecular dynamics</h1>
+  <div class="byline">Bhanuday Sharma, Rakesh Kumar, <b>Prateek Gupta</b>, Savitha Pareek, Ashish Singh</div>
+  <div class="byline muted">Physics of Fluids 34, 057104, 2022. Work done as a summer intern at the Department of Aerospace Engineering, IIT Kanpur, with Prof. Rakesh Kumar.</div>
+  <div class="links-row"><a href="https://doi.org/10.1063/5.0088775">paper</a></div>
+
+  <p style="margin-top:18px">A Newtonian fluid has two viscosities. Shear viscosity resists sliding; bulk viscosity resists compression. Stokes assumed the second one away, and for most flows that is fine. It is not fine for shock waves, sound absorption or hypersonic re-entry, where accounting for bulk viscosity measurably improves the answer. Unlike shear viscosity, bulk viscosity is hard to measure directly, so published values for even common gases such as nitrogen are spread over a wide range.</p>
+
+  <p>The Green&ndash;Kubo method gives it from an equilibrium simulation, as the time integral of the autocorrelation of pressure fluctuations. The relations are exact in theory, but using them means choosing how long to run, how many independent runs to average, how long a correlation window to keep, and how many molecules to simulate. Those choices decide both the precision and the cost, and nobody had worked them out for bulk viscosity specifically.</p>
+
+  <figure>
+    <img src="../images/visc_bulk.jpg" alt="Bulk viscosity of nitrogen against temperature, compared with several experimental and numerical studies">
+    <figcaption><b>Figure 11a from the paper.</b> Bulk viscosity of dilute nitrogen against temperature at 1 bar, from the Green&ndash;Kubo method, compared with earlier simulations and with sound-absorption and Rayleigh&ndash;Brillouin scattering experiments. Our values sit in the middle of the spread of previously reported results.</figcaption>
+  </figure>
+
+  <h3>What the study found</h3>
+  <ul class="plain">
+    <li><b>Bulk viscosity needs a longer memory than shear viscosity.</b> Its autocorrelation decays more slowly, so it needs a longer correlation window. In other words, the gas takes longer to forget its history of normal stresses than of shear stresses.</li>
+    <li><b>Many short runs beat one long run.</b> These simulations use only a few hundred molecules, so spreading one run across many processors mostly buys inter-processor communication. Running independent trajectories on separate cores and averaging them finishes sooner for the same precision.</li>
+    <li><b>Fitting beats eyeballing, but needs a different curve.</b> Shear viscosity curves are usually fitted with a double exponential. Bulk viscosity responds sluggishly, more like a second-order overdamped system, so we fitted it with a hyperbolic form instead, which raised the fit quality to R&sup2; = 0.999.</li>
+    <li><b>Measure time in collisions, not seconds.</b> Rescaling the correlation axis by the mean collision time collapses curves taken at different pressures onto one. The window needed for convergence is the same number of collision times whatever the pressure.</li>
+    <li><b>128 molecules are enough.</b> Below that, finite-size effects show up, and they bite bulk viscosity harder than shear viscosity.</li>
+  </ul>
+
+  <h3>My part</h3>
+  <p>I worked on this as a summer intern, running the LAMMPS simulations on the Param Sanganak supercomputer and fitting the resulting viscosity curves with a trust-region algorithm in MATLAB. The study is led by Bhanuday Sharma and Prof. Rakesh Kumar.</p>
+</div>
+<footer>Figure from the paper.</footer>
+</body>
+</html>
