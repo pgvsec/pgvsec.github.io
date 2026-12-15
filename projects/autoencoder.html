@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulating cell populations | Prateek Gupta</title>
+  <meta name="description" content="A dynamics-preserving autoencoder that makes high-dimensional population balance equations for cell populations tractable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home" href="../">Prateek Gupta</a>
+  <nav aria-label="Main">
+    <a href="../#research" aria-current="page">Research</a>
+    <a href="../#publications">Publications</a>
+    <a href="../#experience">Experience</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="status">Machine learning and population balances. Preprint, bioRxiv 2026.</div>
+    <h1>Simulating cell populations in a learned low-dimensional space</h1>
+    <p class="lede">Cells in a tissue are not identical: each sits at its own point in a space of many gene and protein levels. Tracking how a whole population moves through that space is a high-dimensional problem. We compress the space with an autoencoder that keeps the cells' stable states intact, simulate the population there, and map the result back.</p>
+  </div>
+
+  <figure class="figure fig">
+    <div class="canvas">
+      <svg viewBox="0 0 1040 400" role="img" aria-label="Schematic: a high-dimensional population of cells is encoded into a low-dimensional latent space with two basins, simulated there with particles, and decoded back into distributions of gene levels. A gene knockout changes the latent drift.">
+        <defs>
+          <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+          <marker id="drift" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+          <radialGradient id="basinA"><stop offset="0" stop-color="var(--blue)" stop-opacity="0.55"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="basinB"><stop offset="0" stop-color="var(--green)" stop-opacity="0.55"/><stop offset="1" stop-color="var(--green)" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <text x="10" y="28" class="head">1  A population of cells</text>
+        <text x="360" y="28" class="head">2  Simulate in latent space</text>
+        <text x="770" y="28" class="head">3  Decode the population</text>
+
+        <!-- 1: high-dimensional population -->
+        <g fill="none" stroke="var(--rule)" stroke-width="1.4">
+          <path d="M30 90 L170 90 L170 230 L30 230 Z"/>
+          <path d="M30 90 L70 60 L210 60 L170 90"/>
+          <path d="M210 60 L210 200 L170 230"/>
+        </g>
+        <g fill="var(--blue)" fill-opacity="0.75">
+          <circle cx="62" cy="120" r="4"/><circle cx="78" cy="108" r="4"/><circle cx="90" cy="130" r="4"/><circle cx="70" cy="142" r="4"/><circle cx="96" cy="114" r="4"/><circle cx="58" cy="160" r="4"/><circle cx="84" cy="156" r="4"/>
+        </g>
+        <g fill="var(--green)" fill-opacity="0.75">
+          <circle cx="140" cy="176" r="4"/><circle cx="152" cy="190" r="4"/><circle cx="128" cy="196" r="4"/><circle cx="160" cy="160" r="4"/><circle cx="146" cy="206" r="4"/><circle cx="120" cy="170" r="4"/>
+        </g>
+        <g fill="var(--muted)" fill-opacity="0.6"><circle cx="112" cy="142" r="3.5"/><circle cx="104" cy="186" r="3.5"/></g>
+        <text x="20" y="262" class="small">Each dot is a cell. Its position is</text>
+        <text x="20" y="280" class="small">its level of every gene and protein,</text>
+        <text x="20" y="298" class="small">many dimensions in all.</text>
+
+        <!-- encoder -->
+        <path d="M232 105 L232 215 L300 185 L300 135 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="266" y="246" text-anchor="middle" class="small">encoder</text>
+        <path d="M304 160 L344 160" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#flow)"/>
+
+        <!-- 2: latent space -->
+        <rect x="355" y="60" width="300" height="200" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+        <ellipse cx="445" cy="130" rx="80" ry="58" fill="url(#basinA)"/>
+        <ellipse cx="575" cy="195" rx="80" ry="58" fill="url(#basinB)"/>
+        <path d="M400 255 C470 190 520 140 650 70" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-dasharray="5 5" stroke-opacity="0.6"/>
+        <circle cx="445" cy="130" r="6" fill="var(--blue)"/>
+        <circle cx="575" cy="195" r="6" fill="var(--green)"/>
+        <g stroke="var(--ink)" stroke-width="1.3" fill="none">
+          <path d="M392 92 L420 112" marker-end="url(#drift)"/>
+          <path d="M498 92 L470 115" marker-end="url(#drift)"/>
+          <path d="M400 184 L428 154" marker-end="url(#drift)"/>
+          <path d="M620 140 L596 170" marker-end="url(#drift)"/>
+          <path d="M630 238 L600 214" marker-end="url(#drift)"/>
+          <path d="M520 236 L550 214" marker-end="url(#drift)"/>
+        </g>
+        <path d="M470 168 l4 -6 l4 7 l4 -7 l4 6" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+        <path d="M530 160 l4 -6 l4 7 l4 -7 l4 6" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+        <text x="360" y="290" class="small">Latent coordinates: a few dimensions, same stable states.</text>
+        <text x="360" y="308" class="small">The population density follows a population balance</text>
+        <text x="360" y="326" class="small">equation, solved with particles that drift (arrows) and</text>
+        <text x="360" y="344" class="small">diffuse (zigzags). Drift and diffusion are built from the</text>
+        <text x="360" y="362" class="small">mechanistic gene network, not fitted as a black box.</text>
+
+        <!-- decoder -->
+        <path d="M666 160 L700 160" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#flow)"/>
+        <path d="M708 135 L708 185 L776 215 L776 105 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="742" y="246" text-anchor="middle" class="small">decoder</text>
+        <path d="M780 160 L800 160" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#flow)"/>
+
+        <!-- 3: decoded distributions -->
+        <g stroke="var(--ink)" stroke-width="1.2"><line x1="810" y1="130" x2="1020" y2="130"/><line x1="810" y1="230" x2="1020" y2="230"/></g>
+        <path d="M812 129 C840 129 846 72 864 72 C882 72 886 126 912 126 C940 126 950 96 966 96 C982 96 990 129 1018 129" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>
+        <path d="M812 229 C836 229 846 206 862 206 C878 206 888 228 910 228 C936 228 950 168 968 168 C986 168 994 229 1018 229" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="810" y="148" class="small">gene 1 across the population</text>
+        <text x="810" y="248" class="small">gene 2 across the population</text>
+        <rect x="806" y="282" width="216" height="76" rx="6" fill="none" stroke="var(--rule)" stroke-width="1.4"/>
+        <text x="818" y="306" class="small">Knock out a gene: change the</text>
+        <text x="818" y="324" class="small">drift, re-simulate, and read off</text>
+        <text x="818" y="342" class="small">the new population.</text>
+      </svg>
+    </div>
+    <div class="scroll-hint">Swipe sideways to see the whole figure.</div>
+    <figcaption><b>Figure 1.</b> (1) A population of cells is a density over a high-dimensional space of gene and protein levels. (2) A dynamics-preserving autoencoder maps each cell to a few latent coordinates that keep the network's stable states and the boundary between them (dashed). The population is simulated there with a stochastic particle method. (3) The decoder maps the simulated population back to distributions of individual genes. Perturbations such as gene knockouts enter through the drift.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>Population balance equations describe how a population of cells is spread over a space of internal states, and how that spread changes as cells respond to signals, divide and die. For immune cells such as macrophages, the internal state includes many genes and proteins at once. Solving the equation directly on a grid in that many dimensions is out of reach, because the number of grid points grows exponentially with the number of dimensions.</p>
+
+    <h2>The approach</h2>
+    <p>In practice cells settle near a few stable states, so the population occupies a much smaller region of that space. An autoencoder can learn coordinates for this region. A generic autoencoder, however, may distort or merge the stable states, and those are exactly what decide a cell's fate. Ours is built to keep the qualitative dynamics of the gene regulatory network, including its stable states and multistability.</p>
+    <p>In the latent space, the drift and diffusion of the reduced population balance equation are constructed from the original mechanistic model, so each term keeps a biological meaning. We solve the reduced equation with a stochastic Lagrangian particle method, in which each particle follows a stochastic differential equation, and decode the result back to the original genes and proteins.</p>
+
+    <h2>What it allows</h2>
+    <p>We apply the framework to macrophage polarization under cytokine signals. Because the drift comes from the mechanistic model, perturbations such as gene knockouts can be simulated directly, which turns the model into a tool for virtual screening of interventions. The aim is a population model that is fast enough to use and still interpretable, and that can be connected to single-cell genomic data.</p>
+
+    <h2>Paper</h2>
+    <p>P. Gupta, S. Verma, A. Grama, D. Ramkrishna. Solving high-dimensional population balance equations via dynamics-preserving autoencoders. <i>bioRxiv</i>, 2026. <a href="https://doi.org/10.64898/2026.08.09.743783">Read the preprint</a>.</p>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="gnn.html">Previous: steady states of gene networks</a>
+    <a href="macrophage.html">Next: why macrophages commit</a>
+  </nav>
+</main>
+
+<footer>Prateek Gupta, Purdue University.</footer>
+</body>
+</html>

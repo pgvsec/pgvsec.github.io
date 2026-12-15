@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why macrophages commit to one fate | Prateek Gupta</title>
+  <meta name="description" content="A cybernetic model of L-arginine metabolism that explains bistability in macrophage polarization, and a population balance model of the resulting heterogeneity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home" href="../">Prateek Gupta</a>
+  <nav aria-label="Main">
+    <a href="../#research" aria-current="page">Research</a>
+    <a href="../#publications">Publications</a>
+    <a href="../#experience">Experience</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="status">Nonlinear dynamics. Processes, 2026.</div>
+    <h1>Why macrophages commit to one fate</h1>
+    <p class="lede">In a wound, macrophages first fight infection and then switch to repairing tissue. Each cell commits firmly to one role rather than drifting into a middle state. We show that this commitment can come from how a cell divides limited resources between two competing uses of one amino acid, L-arginine.</p>
+  </div>
+
+  <figure class="figure fig">
+    <div class="canvas">
+      <svg viewBox="0 0 1040 430" role="img" aria-label="Schematic: inside a macrophage, L-arginine is split between iNOS and Arg1 under cybernetic resource allocation; without allocation the cell has one stable state, with allocation it has two; a population then splits into two peaks.">
+        <defs>
+          <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+          <marker id="rep" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M5 0 L5 10" stroke="var(--ink)" stroke-width="2.2"/></marker>
+          <marker id="ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+        </defs>
+
+        <text x="10" y="28" class="head">1  Inside one macrophage</text>
+        <text x="580" y="28" class="head">2  Limited resources make the cell bistable</text>
+        <text x="580" y="262" class="head">3  A population splits</text>
+
+        <!-- 1: cell -->
+        <rect x="70" y="50" width="470" height="350" rx="28" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="16" y="228" class="lbl">Arg</text>
+        <rect x="60" y="206" width="22" height="34" rx="4" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="71" y="262" text-anchor="middle" class="small">CAT</text>
+        <path d="M44 223 L118 223" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#flow)"/>
+        <circle cx="146" cy="223" r="26" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="146" y="228" text-anchor="middle" class="lbl">Arg</text>
+
+        <path d="M170 210 L262 142" stroke="var(--blue)" stroke-width="2.2" marker-end="url(#flow)"/>
+        <path d="M170 236 L262 304" stroke="var(--green)" stroke-width="2.2" marker-end="url(#flow)"/>
+        <rect x="266" y="116" width="84" height="40" rx="5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>
+        <text x="308" y="141" text-anchor="middle" class="lbl">iNOS</text>
+        <rect x="266" y="290" width="84" height="40" rx="5" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="308" y="315" text-anchor="middle" class="lbl">Arg1</text>
+
+        <path d="M296 160 L296 282" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rep)"/>
+        <path d="M320 286 L320 164" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rep)"/>
+        <text x="336" y="227" class="small">mutual inhibition</text>
+
+        <path d="M354 136 L392 136" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#flow)"/>
+        <text x="398" y="132" class="lbl">NO + citrulline</text>
+        <text x="398" y="152" class="small" style="fill:var(--blue)">inflammatory (M1-like)</text>
+        <path d="M354 310 L392 310" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#flow)"/>
+        <text x="398" y="306" class="lbl">ornithine + urea</text>
+        <text x="398" y="326" class="small" style="fill:var(--green)">repair (M2-like)</text>
+
+        <rect x="92" y="62" width="192" height="68" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.3"/>
+        <text x="106" y="88" class="small">cybernetic control</text>
+        <text x="106" y="106" class="small">u, v: share a limited</text>
+        <text x="106" y="122" class="small">budget between branches</text>
+        <path d="M284 112 L292 120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ctl)"/>
+        <path d="M200 130 C220 220 230 270 262 298" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ctl)"/>
+
+        <!-- 2: phase planes -->
+        <g stroke="var(--ink)" stroke-width="1.2">
+          <line x1="600" y1="215" x2="790" y2="215"/><line x1="600" y1="215" x2="600" y2="60"/>
+          <line x1="840" y1="215" x2="1030" y2="215"/><line x1="840" y1="215" x2="840" y2="60"/>
+        </g>
+        <text x="695" y="236" text-anchor="middle" class="small">iNOS</text>
+        <text x="935" y="236" text-anchor="middle" class="small">iNOS</text>
+        <text x="590" y="140" text-anchor="end" class="small">Arg1</text>
+        <text x="830" y="140" text-anchor="end" class="small">Arg1</text>
+        <text x="600" y="52" class="small">without allocation</text>
+        <text x="840" y="52" class="small">with cybernetic allocation</text>
+        <g stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#ctl)">
+          <path d="M620 80 L680 128"/><path d="M770 80 L712 128"/><path d="M620 200 L680 150"/><path d="M770 200 L712 150"/>
+        </g>
+        <circle cx="696" cy="140" r="7" fill="var(--ink)"/>
+        <g stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#ctl)">
+          <path d="M930 70 L886 80"/><path d="M856 170 L862 98"/><path d="M904 110 L882 94"/><path d="M1020 150 L1004 186"/><path d="M906 204 L984 200"/><path d="M972 160 L992 186"/>
+        </g>
+        <path d="M850 208 L1026 68" stroke="var(--ink)" stroke-dasharray="5 5" stroke-opacity="0.6" stroke-width="1.1"/>
+        <circle cx="872" cy="86" r="7" fill="var(--green)"/>
+        <circle cx="1000" cy="196" r="7" fill="var(--blue)"/>
+        <circle cx="938" cy="138" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        
+
+        <!-- 3: population split -->
+        <g stroke="var(--ink)" stroke-width="1.2"><line x1="600" y1="395" x2="790" y2="395"/><line x1="840" y1="395" x2="1030" y2="395"/></g>
+        <path d="M602 394 C630 394 636 296 654 296 C672 296 680 393 695 393 C712 393 718 296 736 296 C754 296 760 394 788 394" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.4"/>
+        <circle cx="654" cy="296" r="4" fill="var(--green)"/><circle cx="736" cy="296" r="4" fill="var(--blue)"/>
+        <path d="M842 394 C866 394 874 290 894 290 C914 290 920 393 935 393 C952 393 960 348 976 348 C992 348 998 394 1028 394" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.4"/>
+        <circle cx="894" cy="290" r="4" fill="var(--green)"/><circle cx="976" cy="348" r="4" fill="var(--blue)"/>
+        <text x="600" y="416" class="small">without noise: equal peaks</text>
+        <text x="840" y="416" class="small">with noise and NO-driven death</text>
+      </svg>
+    </div>
+    <div class="scroll-hint">Swipe sideways to see the whole figure.</div>
+    <figcaption><b>Figure 1.</b> (1) L-arginine enters the cell through the CAT transporter and is shared between iNOS, which makes nitric oxide and drives an inflammatory (M1-like) state, and Arg1, which makes ornithine and urea and drives a repair (M2-like) state. Cybernetic variables <i>u</i> and <i>v</i> set how a limited budget is allocated between the two branches, which makes the two enzymes inhibit each other. (2) Without allocation, cells under fixed cytokine signals converge to one stable state. With allocation, there are two, separated by a saddle. (3) A population of cells splits into an M2-like and an M1-like peak. Diffusion and nitric-oxide-driven cell death make the split uneven, with more repair-like cells. Schematic, not plotted data.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>Macrophages arriving in a wound take on roles that range from killing microbes to rebuilding tissue. A healthy wound needs both, in the right order. In chronic wounds this balance fails, and cells linger in an inflammatory state. We asked what makes an individual cell commit firmly to one role, and how that commitment produces the mix of cell types seen in a wound.</p>
+
+    <h2>The model</h2>
+    <p>Each cell is described by six quantities: the levels of the arginine transporter CAT, of the enzymes iNOS and Arg1, and of intracellular arginine, nitric oxide and ornithine. The two enzymes compete for the same arginine pool. Following Ramkrishna's cybernetic framework, cells have a finite capacity for making and running enzymes, and control variables decide how much of it goes to each branch. We compared a baseline model without this allocation, a cybernetic model with it, and an ultrasensitive version with a sharper allocation rule.</p>
+
+    <h2>What we found</h2>
+    <ul>
+      <li>Without allocation, cells under fixed signals have a single stable state, and a varied population collapses onto one trajectory.</li>
+      <li>Resource allocation makes iNOS and Arg1 inhibit each other. This is a positive feedback loop, and the cell becomes bistable, with an M1-like and an M2-like stable state. The ultrasensitive rule makes the switch sharper and more robust.</li>
+      <li>At the population level, we track how cells are spread over the six-dimensional state space with a population balance equation that includes drift, small random fluctuations, nitric-oxide-driven cell death and recruitment of new monocytes, solved with a mesh-free particle method. Without fluctuations, the population splits into two roughly equal peaks. With fluctuations and cell death, the split becomes uneven, with more repair-like cells.</li>
+      <li>The model qualitatively reproduces reported iNOS dynamics under interferon-gamma treatment, including the gradual convergence of iNOS-high and iNOS-low subpopulations.</li>
+    </ul>
+    <p>This is a theoretical study, and its comparison with experiments is qualitative. The aim is a model that can predict how a population of macrophages would respond to a treatment, as a step toward therapies for chronic wounds.</p>
+
+    <h2>Paper and code</h2>
+    <p>P. Gupta, D. Ramkrishna. Behind macrophage polarization in wound healing: a mathematical quest. <i>Processes</i> 14(5), 790, 2026. <a href="https://doi.org/10.3390/pr14050790">Read the paper</a>. <a href="https://github.com/pgvsec/processes_codes">Simulation code</a>.</p>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="autoencoder.html">Previous: simulating cell populations</a>
+    <a href="fluids.html">Next: earlier work in fluid mechanics</a>
+  </nav>
+</main>
+
+<footer>Prateek Gupta, Purdue University.</footer>
+</body>
+</html>

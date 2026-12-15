@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steady states of gene networks | Prateek Gupta</title>
+  <meta name="description" content="A graph neural network that predicts the steady states of gene regulatory networks by composing predictions for their feedback modules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home" href="../">Prateek Gupta</a>
+  <nav aria-label="Main">
+    <a href="../#research" aria-current="page">Research</a>
+    <a href="../#publications">Publications</a>
+    <a href="../#experience">Experience</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="status">Machine learning. Manuscript in preparation.</div>
+    <h1>Predicting the steady states of gene networks from their building blocks</h1>
+    <p class="lede">A cell's possible fates are the stable steady states of its gene regulatory network. We built a graph neural network that learns the steady states of small feedback modules and puts them together to predict those of larger networks it was never trained on.</p>
+  </div>
+
+  <figure class="figure fig">
+    <div class="canvas">
+      <svg viewBox="0 0 1040 430" role="img" aria-label="Four-step schematic: a gene network, its split into feedback modules, a learned map for one module under an upstream input, and the composition of module steady states into network steady states.">
+        <defs>
+          <marker id="act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+          <marker id="rep" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 0 L5 10" stroke="var(--ink)" stroke-width="2.2"/></marker>
+          <marker id="sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker>
+          <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+        </defs>
+
+        <!-- step titles -->
+        <text x="10" y="28" class="head">1  A gene network</text>
+        <text x="300" y="28" class="head">2  Split into modules</text>
+        <text x="510" y="28" class="head">3  Learn one module</text>
+        <text x="770" y="28" class="head">4  Put them together</text>
+
+        <!-- 1: network -->
+        <g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4">
+          <ellipse cx="70" cy="180" rx="56" ry="62"/>
+          <ellipse cx="190" cy="105" rx="52" ry="38"/>
+          <ellipse cx="190" cy="265" rx="52" ry="38"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="1.6" fill="none">
+          <path d="M47 157 L86 157" marker-end="url(#act)"/>
+          <path d="M96 165 L80 212" marker-end="url(#rep)"/>
+          <path d="M62 214 L45 168" marker-end="url(#act)"/>
+          <path d="M172 95 Q190 82 208 95" marker-end="url(#rep)"/>
+          <path d="M208 115 Q190 128 172 115" marker-end="url(#rep)"/>
+          <path d="M172 255 Q190 242 208 255" marker-end="url(#act)"/>
+          <path d="M208 275 Q190 288 172 275" marker-end="url(#act)"/>
+        </g>
+        <g stroke="var(--blue)" stroke-width="2" fill="none">
+          <path d="M106 150 L150 116" marker-end="url(#sig)"/>
+          <path d="M106 196 L150 250" marker-end="url(#sig)"/>
+        </g>
+        <g fill="var(--ink)">
+          <circle cx="40" cy="157" r="7"/><circle cx="100" cy="157" r="7"/><circle cx="70" cy="220" r="7"/>
+          <circle cx="164" cy="105" r="7"/><circle cx="216" cy="105" r="7"/>
+          <circle cx="164" cy="265" r="7"/><circle cx="216" cy="265" r="7"/>
+        </g>
+        <text x="10" y="350" class="small">Arrowhead: activation.  Bar: repression.</text>
+        <text x="10" y="370" class="small">Dashed outlines: feedback modules (SCCs).</text>
+
+        <!-- 2: condensation DAG -->
+        <g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5">
+          <circle cx="330" cy="185" r="24"/>
+          <circle cx="440" cy="110" r="24"/>
+          <circle cx="440" cy="260" r="24"/>
+        </g>
+        <text x="330" y="190" text-anchor="middle" class="lbl">A</text>
+        <text x="440" y="115" text-anchor="middle" class="lbl">B</text>
+        <text x="440" y="265" text-anchor="middle" class="lbl">C</text>
+        <g stroke="var(--blue)" stroke-width="2" fill="none">
+          <path d="M352 172 L414 126" marker-end="url(#sig)"/>
+          <path d="M352 198 L414 244" marker-end="url(#sig)"/>
+        </g>
+        <text x="300" y="340" class="small">Feedback stays inside each</text>
+        <text x="300" y="358" class="small">module. Signals between</text>
+        <text x="300" y="376" class="small">modules only flow downstream.</text>
+
+        <!-- 3: learned map -->
+        <g stroke="var(--ink)" stroke-width="1.5" fill="none">
+          <circle cx="540" cy="150" r="7" fill="var(--ink)"/><circle cx="590" cy="150" r="7" fill="var(--ink)"/>
+          <path d="M546 141 Q565 128 584 141" marker-end="url(#rep)"/>
+          <path d="M584 159 Q565 172 546 159" marker-end="url(#rep)"/>
+        </g>
+        <text x="565" y="200" text-anchor="middle" class="small">module</text>
+        <path d="M565 92 L565 128" stroke="var(--blue)" stroke-width="2" marker-end="url(#sig)"/>
+        <text x="575" y="88" class="small" style="fill:var(--blue)">input from upstream</text>
+        <path d="M612 160 L650 160" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#flow)"/>
+        <rect x="655" y="130" width="70" height="60" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="690" y="166" text-anchor="middle" class="lbl serif">learned</text>
+        <path d="M690 192 L690 228" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#flow)"/>
+        <g stroke="var(--rule)" stroke-width="1.2"><line x1="620" y1="320" x2="740" y2="320"/><line x1="620" y1="320" x2="620" y2="236"/></g>
+        <path d="M624 314 C650 250 700 250 736 244" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+        <circle cx="640" cy="290" r="7" fill="var(--blue)"/>
+        <circle cx="682" cy="268" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <circle cx="722" cy="250" r="7" fill="var(--green)"/>
+        <text x="610" y="345" class="small">its steady states:</text>
+        <text x="610" y="363" class="small">stable (filled),</text>
+        <text x="610" y="381" class="small">unstable (open)</text>
+
+        <!-- 4: compose -->
+        <text x="770" y="70" class="small">States of A</text>
+        <circle cx="790" cy="110" r="7" fill="var(--blue)"/>
+        <circle cx="790" cy="190" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <circle cx="790" cy="270" r="7" fill="var(--green)"/>
+        <g stroke="var(--blue)" stroke-width="1.6" fill="none">
+          <path d="M800 110 L848 110" marker-end="url(#sig)"/>
+          <path d="M800 190 L848 190" marker-end="url(#sig)"/>
+          <path d="M800 270 L848 270" marker-end="url(#sig)"/>
+        </g>
+        <text x="860" y="62" class="small">States of B,</text>
+        <text x="860" y="80" class="small">given that input</text>
+        <circle cx="872" cy="110" r="7" fill="var(--blue)"/><circle cx="902" cy="110" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="932" cy="110" r="7" fill="var(--green)"/>
+        <circle cx="872" cy="190" r="7" fill="var(--blue)"/><circle cx="902" cy="190" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="932" cy="190" r="7" fill="var(--green)"/>
+        <circle cx="872" cy="270" r="7" fill="var(--green)"/>
+        <text x="770" y="320" class="small">Each pair is one steady state</text>
+        <text x="770" y="338" class="small">of A + B, stable only if both</text>
+        <text x="770" y="356" class="small">parts are stable. A strong input</text>
+        <text x="770" y="374" class="small">can remove states of B, so the</text>
+        <text x="770" y="392" class="small">counts do not simply multiply.</text>
+      </svg>
+    </div>
+    <div class="scroll-hint">Swipe sideways to see the whole figure.</div>
+    <figcaption><b>Figure 1.</b> The method in four steps. (1) A gene regulatory network. (2) Every network splits uniquely into feedback modules, its strongly connected components (SCCs), linked by one-way signals. (3) A single learned map predicts the steady states of one module, given the constant input it receives from upstream. (4) The module predictions are combined exactly, in the order the signals flow, to give the steady states of the whole network.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>The stable steady states of a gene regulatory network correspond to the cell types it can produce, and the unstable ones mark the boundaries between them. Finding all of them means solving a large system of nonlinear equations, and for standard solvers the cost grows exponentially with the number of genes. This makes it hard to ask the questions that matter for biology and medicine, such as how a mutation or a drug would change which fates are available to a cell.</p>
+
+    <h2>The idea</h2>
+    <p>Any directed network can be split into strongly connected components: groups of genes in which every gene can influence every other. All feedback lives inside these modules, and between modules signals only flow one way. At a steady state, an upstream module therefore acts on the module below it as a constant input. This has two exact consequences. The steady states of the whole network can be built module by module, in the order the signals flow. And a steady state of the network is stable exactly when each module is stable at its own part of it.</p>
+    <p>What does not follow simply is how many steady states each module has. A strong enough input from upstream can push a module across a bifurcation and create or remove steady states. That is the part we learn: one map that takes a module and its input and returns the module's steady states and their stability. Putting the modules together is exact bookkeeping, not learned.</p>
+
+    <h2>Building theory into the model</h2>
+    <p>The network is trained only on single modules, under a range of inputs, so it has to learn reusable parts rather than memorize whole networks. Known results about gene networks are built into both the training data and the model:</p>
+    <ul>
+      <li>Thomas's rules, proved by Soulé and by Snoussi and Gouzé, link the kinds of feedback loops in a circuit to the behaviors it can have. We balance the training circuits across these feedback classes and use the rules as constraints on the predictions.</li>
+      <li>Many training samples sit just on either side of points where the number of steady states changes, since these are the changes an upstream input can trigger.</li>
+      <li>Every training label contains all steady states, stable and unstable, and we check its completeness with a topological index condition.</li>
+    </ul>
+
+    <h2>Where it stands</h2>
+    <p>We test the model on networks larger than any in its training set and on circuit wirings it never saw, and compare it with an otherwise identical network that does not use the decomposition. The results will appear in the manuscript, which is in preparation with Shourya Verma.</p>
+    <p class="note">This project grew out of the <a href="autoencoder.html">dynamics-preserving autoencoder</a>, which needs to know a network's steady states to keep them intact in its latent space.</p>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="../#research">All projects</a>
+    <a href="autoencoder.html">Next: simulating cell populations</a>
+  </nav>
+</main>
+
+<footer>Prateek Gupta, Purdue University.</footer>
+</body>
+</html>

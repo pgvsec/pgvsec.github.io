@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earlier work in fluid mechanics | Prateek Gupta</title>
+  <meta name="description" content="Blood flow and thrombosis in stenosed arteries, confined flow past a rotating elliptic cylinder, and molecular dynamics estimates of bulk viscosity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home" href="../">Prateek Gupta</a>
+  <nav aria-label="Main">
+    <a href="../#research" aria-current="page">Research</a>
+    <a href="../#publications">Publications</a>
+    <a href="../#experience">Experience</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="status">Computational fluid dynamics and molecular dynamics, 2020 to 2023.</div>
+    <h1>Earlier work in fluid mechanics</h1>
+    <p class="lede">Before my PhD I worked on flows at three very different scales: blood in a narrowed artery, a spinning body in a channel, and molecules in a dilute gas.</p>
+  </div>
+
+  <figure class="figure fig">
+    <div class="canvas">
+      <svg viewBox="0 0 1040 360" role="img" aria-label="Three panels: blood flow with recirculation and clot growth past an arterial narrowing; flow past a rotating elliptic cylinder between two walls; a box of nitrogen molecules with a decaying pressure autocorrelation used in the Green–Kubo relation.">
+        <defs>
+          <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker>
+          <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+        </defs>
+
+        <text x="10" y="28" class="head">Clot growth in a narrowed artery</text>
+        <text x="370" y="28" class="head">A rotating cylinder in a channel</text>
+        <text x="730" y="28" class="head">Viscosity from molecules</text>
+
+        <!-- 1: stenosed artery -->
+        <path d="M10 80 L110 80 C140 80 150 128 175 128 C200 128 210 80 240 80 L330 80" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+        <path d="M10 240 L110 240 C140 240 150 192 175 192 C200 192 210 240 240 240 L330 240" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+        <g fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-opacity="0.85">
+          <path d="M16 110 L112 110 C142 110 152 140 175 140 C198 140 210 118 238 118 L320 112" marker-end="url(#flow)"/>
+          <path d="M16 160 L320 160" marker-end="url(#flow)"/>
+          <path d="M16 210 L112 210 C142 210 152 180 175 180 C198 180 210 202 238 202 L320 208" marker-end="url(#flow)"/>
+        </g>
+        <path d="M228 230 C212 228 212 212 226 210 C242 208 250 222 240 230" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+        <path d="M228 90 C212 92 212 108 226 110 C242 112 250 98 240 90" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+        <path d="M222 240 C226 228 248 226 256 240 Z" fill="var(--green)" fill-opacity="0.75"/>
+        <text x="10" y="280" class="small">Behind the narrowing, blood recirculates</text>
+        <text x="10" y="298" class="small">(green loops) and stays longer. Clots</text>
+        <text x="10" y="316" class="small">nucleate and grow where residence time</text>
+        <text x="10" y="334" class="small">and shear damage are high.</text>
+
+        <!-- 2: rotating elliptic cylinder -->
+        <line x1="370" y1="80" x2="690" y2="80" stroke="var(--ink)" stroke-width="1.8"/>
+        <line x1="370" y1="240" x2="690" y2="240" stroke="var(--ink)" stroke-width="1.8"/>
+        <g stroke="var(--rule)" stroke-width="1"><path d="M370 80 l-8 8 M390 80 l-8 8 M410 80 l-8 8 M670 80 l-8 8 M690 80 l-8 8"/></g>
+        <g fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-opacity="0.85">
+          <path d="M376 110 C430 110 450 116 470 132" marker-end="url(#flow)"/>
+          <path d="M376 160 L440 160" marker-end="url(#flow)"/>
+          <path d="M376 210 C430 210 450 204 470 188" marker-end="url(#flow)"/>
+        </g>
+        <ellipse cx="500" cy="160" rx="36" ry="18" transform="rotate(-25 500 160)" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>
+        <path d="M478 124 A42 42 0 0 1 532 128" fill="none" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ink)"/>
+        <text x="502" y="114" text-anchor="middle" class="serif lbl">ω</text>
+        <g fill="none" stroke="var(--green)" stroke-width="1.6">
+          <path d="M580 138 C566 136 566 122 580 120 C594 118 600 132 590 138"/>
+          <path d="M640 188 C626 190 626 204 640 206 C654 208 660 194 650 188"/>
+        </g>
+        <text x="370" y="280" class="small">An elliptic cylinder spins between two walls.</text>
+        <text x="370" y="298" class="small">We studied how the walls (confinement)</text>
+        <text x="370" y="316" class="small">change the wake and the forces on the body</text>
+        <text x="370" y="334" class="small">in laminar flow.</text>
+
+        <!-- 3: molecular dynamics -->
+        <rect x="730" y="60" width="140" height="140" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <g stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round">
+          <path d="M752 84 l10 6"/><path d="M800 76 l4 11"/><path d="M846 92 l-9 6"/><path d="M766 128 l11 -3"/>
+          <path d="M820 120 l6 9"/><path d="M752 172 l10 -6"/><path d="M800 166 l11 3"/><path d="M846 150 l-4 11"/>
+        </g>
+        <text x="800" y="220" text-anchor="middle" class="small">dilute N₂ in a periodic box</text>
+        <g stroke="var(--ink)" stroke-width="1.2"><line x1="900" y1="190" x2="1030" y2="190"/><line x1="900" y1="190" x2="900" y2="66"/></g>
+        <path d="M902 76 C930 72 940 150 980 176 C1000 186 1015 188 1028 188 L1028 190 L902 190 Z" fill="var(--blue-soft)"/>
+        <path d="M902 76 C930 72 940 150 980 176 C1000 186 1015 188 1028 188" fill="none" stroke="var(--blue)" stroke-width="1.8"/>
+        <text x="965" y="208" text-anchor="middle" class="small">time</text>
+        <text x="910" y="52" class="small">pressure</text>
+        <text x="910" y="68" class="small">autocorrelation</text>
+        <text x="730" y="262" class="lbl serif">η<tspan baseline-shift="sub" font-size="11">b</tspan> = (V / k<tspan baseline-shift="sub" font-size="11">B</tspan>T) ∫ ⟨δP(0) δP(t)⟩ dt</text>
+        <text x="730" y="298" class="small">The Green–Kubo relation turns equilibrium</text>
+        <text x="730" y="316" class="small">pressure fluctuations into the bulk viscosity:</text>
+        <text x="730" y="334" class="small">the shaded area, scaled by V / k<tspan baseline-shift="sub" font-size="9">B</tspan>T.</text>
+      </svg>
+    </div>
+    <div class="scroll-hint">Swipe sideways to see the whole figure.</div>
+    <figcaption><b>Figure 1.</b> Three projects, three scales. Left: blood flow and clot growth past an arterial narrowing. Middle: confined flow past a rotating elliptic cylinder. Right: bulk viscosity of dilute nitrogen from equilibrium molecular dynamics. Schematics, not simulation output.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Blood flow and clotting in diseased arteries</h2>
+    <p>At IIT Kanpur I modeled blood flow in human coronary and pulmonary arteries, including the interaction between the flowing blood and the elastic vessel wall (fluid–structure interaction), in ANSYS Workbench and Fluent. To model thrombosis in narrowed (stenosed) arteries, I implemented residence-time and blood-damage-index models, and wrote a user-defined function, based on depth-first search over the mesh, that makes clots nucleate and grow in physiologically consistent places.</p>
+    <p>P. Gupta, R. Kumar, S. Panda, M. Riyan. Thrombosis modelling in a stenosed artery. <i>Proceedings of the Conference on Fluid Mechanics and Fluid Power</i>, 633–642, Springer Nature Singapore, 2022.</p>
+
+    <h2>Confined flow past a rotating elliptic cylinder</h2>
+    <p>My undergraduate thesis at NIT Rourkela was on flows past bluff bodies. In this work we studied laminar flow past an elliptic cylinder that spins inside a channel, and how bringing the walls closer changes the wake and the forces on the body.</p>
+    <p>P. Gupta, S. Panda, A. K. Sahu, D. Kumar. Effect of confinement on flow around a rotating elliptic cylinder in laminar flow regime. <i>ASME Journal of Fluids Engineering</i> 145(10), 101301, 2023.</p>
+
+    <h2>Bulk viscosity from molecular dynamics</h2>
+    <p>As a summer intern I estimated the bulk viscosity of dilute nitrogen gas with equilibrium molecular dynamics in LAMMPS on the Param Sanganak supercomputer. The bulk viscosity follows from the Green–Kubo relation, as the time integral of the autocorrelation of pressure fluctuations, and I fitted the resulting curve with a trust-region algorithm in MATLAB.</p>
+    <p>B. Sharma, R. Kumar, P. Gupta, S. Pareek, A. Singh. On the estimation of bulk viscosity of dilute nitrogen gas using equilibrium molecular dynamics approach. <i>Physics of Fluids</i> 34(5), 2022.</p>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a href="macrophage.html">Previous: why macrophages commit</a>
+    <a href="../#research">All projects</a>
+  </nav>
+</main>
+
+<footer>Prateek Gupta, Purdue University.</footer>
+</body>
+</html>

@@ -1,625 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prateek Gupta | Computational Systems Biology & Nonlinear Dynamics</title>
-  <meta name="description" content="PhD Candidate at Purdue University working on Population Balance Models, Gene Regulatory Networks, Cybernetics, and Physics-Informed Machine Learning." />
-
-  <!-- Fonts & Icons -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prateek Gupta</title>
+  <meta name="description" content="Prateek Gupta, PhD candidate in Chemical Engineering at Purdue University. Nonlinear dynamics of cell populations and machine learning for gene regulatory networks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --surface-hover: #1f293d;
-      --border: #1f2937;
-      --border-accent: rgba(56, 189, 248, 0.2);
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --purple: #818cf8;
-      --emerald: #34d399;
-      --font-mono: 'Fira Code', monospace;
-      --font-sans: 'Inter', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    /* Background Interactive Simulation Canvas */
-    #canvas-container {
-      position: relative;
-      width: 100%;
-      height: 480px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.25) 0%, rgba(11, 15, 25, 0.95) 75%);
-    }
-
-    #simCanvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 2rem;
-      pointer-events: none;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--border-accent);
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      color: var(--accent);
-      margin-bottom: 1rem;
-      pointer-events: auto;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--emerald);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--emerald);
-    }
-
-    h1.name {
-      font-size: 2.85rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-    }
-
-    .hero-title {
-      font-size: 1.2rem;
-      color: var(--purple);
-      font-weight: 500;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      max-width: 650px;
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      pointer-events: auto;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.15rem;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 15px var(--accent-glow);
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-
-    section {
-      margin-bottom: 4rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .section-title i {
-      color: var(--accent);
-      font-size: 1.1rem;
-    }
-
-    .lead-text {
-      font-size: 1.05rem;
-      color: #d1d5db;
-      margin-bottom: 1.2rem;
-    }
-
-    /* Card styling */
-    .grid {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 0.3rem;
-    }
-
-    .card-subtitle {
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-      font-family: var(--font-mono);
-    }
-
-    .card-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* Publications List */
-    .pub-item {
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .pub-item:hover {
-      border-color: rgba(129, 140, 248, 0.4);
-    }
-
-    .pub-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-    }
-
-    .pub-authors {
-      font-size: 0.9rem;
-      color: #d1d5db;
-    }
-
-    .pub-journal {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      font-style: italic;
-    }
-
-    .tag-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.75rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #94a3b8;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .tag-link {
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
-      border-color: var(--border-accent);
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    .tag-link:hover {
-      background: rgba(56, 189, 248, 0.2);
-    }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-      border-left: 2px solid var(--border);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -2.45rem;
-      top: 0.25rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid var(--accent);
-    }
-
-    /* Skills Grid */
-    .skills-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .skills-block h3 {
-      font-size: 0.95rem;
-      font-family: var(--font-mono);
-      color: var(--purple);
-      margin-bottom: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    @media (max-width: 640px) {
-      h1.name { font-size: 2.1rem; }
-      #canvas-container { height: 420px; }
-      .hero-content { padding-top: 3rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-  <!-- Dynamic Phase Portrait Canvas Header -->
-  <div id="canvas-container">
-    <canvas id="simCanvas"></canvas>
-    <div class="hero-content">
-      <div class="badge-pill">
-        <span class="status-dot"></span>
-        <span>Purdue University · Chemical Engineering</span>
-      </div>
-      <h1 class="name">Prateek Gupta</h1>
-      <div class="hero-title">Computational Systems Biologist & Dynamicist</div>
-      <p class="hero-desc">
-        Investigating high-dimensional cellular heterogeneity, population balances, and cybernetic metabolic allocation in macrophage polarization.
-      </p>
-      <div class="hero-links">
-        <a class="btn" href="mailto:gupt1042@purdue.edu"><i class="fa-solid fa-envelope"></i> Email</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=El1jQOUAAAAJ&hl=en" target="_blank"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a>
-        <a class="btn" href="https://github.com/pgvsec" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+<header class="topbar">
+  <a class="home" href="./">Prateek Gupta</a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Prateek Gupta</h1>
+      <div class="role">PhD candidate, Chemical Engineering, Purdue University. Advised by Prof. Doraiswami Ramkrishna.</div>
+      <p class="intro">I study how cells choose between fates, and how those choices add up across a population. My work combines mechanistic models of gene regulation, population balance equations and machine learning built around what the dynamics already tell us.</p>
+      <div class="links">
+        <a href="mailto:gupt1042@purdue.edu">gupt1042@purdue.edu</a>
+        <a href="https://scholar.google.com/citations?user=El1jQOUAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/pgvsec">GitHub</a>
       </div>
     </div>
+    <figure class="portrait fig">
+      <svg id="portrait" viewBox="0 0 480 440" role="img" aria-label="Phase portrait of a genetic toggle switch with two stable states, one saddle point and the separatrix between the two basins."></svg>
+      <figcaption><b>A cell-fate decision in miniature.</b> Two genes that repress each other. Every starting state flows to one of two stable states (filled dots); the dashed line through the saddle separates their basins. Computed from the toggle-switch equations.</figcaption>
+    </figure>
   </div>
 
-  <div class="container">
-    <!-- About Section -->
-    <section>
-      <div class="section-header">
-        <div class="section-title"><i class="fa-solid fa-circle-nodes"></i> Research Focus</div>
-      </div>
-      <p class="lead-text">
-        I am a PhD candidate in Chemical Engineering at Purdue University under the advisement of <strong>Prof. Doraiswami Ramkrishna</strong>. My research interfaces <strong>applied mathematics</strong>, <strong>nonlinear dynamical systems</strong>, and <strong>physics-informed machine learning</strong>.
-      </p>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">
-        My primary thrust involves deciphering the regulatory topologies that govern macrophage polarization during wound healing. By developing dynamics-preserving autoencoders and particle-mesh schemes for multi-dimensional Population Balance Equations (PBEs), I model how single-cell metabolic shifts translate to tissue-scale phenotypic distributions.
-      </p>
-    </section>
+  <section id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
 
-    <!-- Key Scientific Projects -->
-    <section>
-      <div class="section-header">
-        <div class="section-title"><i class="fa-solid fa-microchip"></i> Selected Frameworks</div>
+    <article class="project">
+      <a class="thumb fig" href="projects/gnn.html" aria-label="Compositional GNN project">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <defs>
+            <marker id="tA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+            <marker id="tR" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M5 0 L5 10" stroke="var(--ink)" stroke-width="2.4"/></marker>
+            <marker id="tB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker>
+          </defs>
+          <g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4">
+            <ellipse cx="62" cy="100" rx="48" ry="58"/>
+            <ellipse cx="176" cy="54" rx="44" ry="36"/>
+            <ellipse cx="176" cy="148" rx="44" ry="36"/>
+            <ellipse cx="276" cy="100" rx="36" ry="48"/>
+          </g>
+          <g stroke="var(--ink)" stroke-width="1.5" fill="none">
+            <path d="M47 71 L73 71" marker-end="url(#tA)"/>
+            <path d="M80 77 L67 121" marker-end="url(#tR)"/>
+            <path d="M58 122 L46 78" marker-end="url(#tA)"/>
+            <path d="M160 46 Q176 34 192 46" marker-end="url(#tR)"/>
+            <path d="M192 62 Q176 74 160 62" marker-end="url(#tR)"/>
+            <path d="M160 140 Q176 128 192 140" marker-end="url(#tA)"/>
+            <path d="M192 156 Q176 168 160 156" marker-end="url(#tA)"/>
+            <path d="M268 80 Q258 100 268 120" marker-end="url(#tR)"/>
+            <path d="M284 120 Q294 100 284 80" marker-end="url(#tR)"/>
+          </g>
+          <g stroke="var(--blue)" stroke-width="1.8" fill="none">
+            <path d="M104 80 L134 64" marker-end="url(#tB)"/><path d="M104 120 L134 136" marker-end="url(#tB)"/>
+            <path d="M218 66 L240 82" marker-end="url(#tB)"/><path d="M218 136 L240 120" marker-end="url(#tB)"/>
+          </g>
+          <g fill="var(--ink)">
+            <circle cx="42" cy="71" r="5.5"/><circle cx="82" cy="71" r="5.5"/><circle cx="62" cy="128" r="5.5"/>
+            <circle cx="156" cy="54" r="5.5"/><circle cx="196" cy="54" r="5.5"/>
+            <circle cx="156" cy="148" r="5.5"/><circle cx="196" cy="148" r="5.5"/>
+            <circle cx="276" cy="74" r="5.5"/><circle cx="276" cy="126" r="5.5"/>
+          </g>
+        </svg>
+      </a>
+      <div>
+        <h3><a href="projects/gnn.html">Predicting the steady states of gene networks from their building blocks</a></h3>
+        <div class="status">Machine learning. Manuscript in preparation.</div>
+        <p>Finding every steady state of a large gene regulatory network is expensive, and the cost grows exponentially with size. Every network can be split into feedback modules that pass signals one way. We train a graph neural network on small modules only and compose its predictions to reach larger networks it has never seen.</p>
+        <a class="more" href="projects/gnn.html">How it works</a>
       </div>
-      <div class="grid grid-2">
-        <div class="card">
-          <div class="card-subtitle">POPULATION BALANCES & ML</div>
-          <div class="card-title">Dynamics-Preserving Autoencoders for PBEs</div>
-          <p>Reduced a 25D cellular regulatory model to a 5D latent manifold, bypassing the curse of dimensionality to simulate population distributions and perform virtual gene-knockout screens.</p>
-          <div class="tag-container">
-            <span class="tag">Physics-Informed ML</span>
-            <span class="tag">SINDy</span>
-            <span class="tag">Subspace Reduction</span>
-          </div>
+    </article>
+
+    <article class="project">
+      <a class="thumb fig" href="projects/autoencoder.html" aria-label="Autoencoder project">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <g fill="var(--muted)" fill-opacity="0.55">
+            <circle cx="30" cy="80" r="3"/><circle cx="44" cy="62" r="3"/><circle cx="52" cy="96" r="3"/><circle cx="36" cy="118" r="3"/><circle cx="60" cy="130" r="3"/><circle cx="24" cy="100" r="3"/><circle cx="66" cy="74" r="3"/><circle cx="48" cy="146" r="3"/><circle cx="70" cy="108" r="3"/><circle cx="30" cy="140" r="3"/><circle cx="58" cy="52" r="3"/>
+          </g>
+          <path d="M92 50 L132 80 L132 120 L92 150 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="146" y="62" width="64" height="76" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+          <ellipse cx="166" cy="88" rx="12" ry="9" fill="var(--blue)" fill-opacity="0.75"/>
+          <ellipse cx="190" cy="114" rx="12" ry="9" fill="var(--green)" fill-opacity="0.75"/>
+          <path d="M224 80 L264 50 L264 150 L224 120 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+          <g fill="var(--blue)" fill-opacity="0.8"><rect x="276" y="112" width="8" height="38"/><rect x="286" y="96" width="8" height="54"/></g>
+          <g fill="var(--green)" fill-opacity="0.8"><rect x="298" y="124" width="8" height="26"/><rect x="308" y="104" width="8" height="46"/></g>
+          <line x1="272" y1="150" x2="318" y2="150" stroke="var(--ink)" stroke-width="1"/>
+        </svg>
+      </a>
+      <div>
+        <h3><a href="projects/autoencoder.html">Simulating cell populations in a learned low-dimensional space</a></h3>
+        <div class="status">Machine learning and population balances. Preprint, bioRxiv 2026.</div>
+        <p>A population of cells is a probability density over many genes and proteins, which is too high-dimensional to solve directly. A dynamics-preserving autoencoder compresses each cell's state while keeping its stable states, so the population can be simulated in the small latent space and decoded back.</p>
+        <a class="more" href="projects/autoencoder.html">How it works</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="thumb fig" href="projects/macrophage.html" aria-label="Macrophage model project">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <circle cx="70" cy="100" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="70" y="105" text-anchor="middle" class="small" style="fill:var(--ink)">Arg</text>
+          <path d="M90 92 L140 58" stroke="var(--blue)" stroke-width="2.2"/>
+          <path d="M90 108 L140 142" stroke="var(--green)" stroke-width="2.2"/>
+          <rect x="140" y="40" width="58" height="30" rx="4" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="169" y="60" text-anchor="middle" class="small" style="fill:var(--ink)">iNOS</text>
+          <rect x="140" y="130" width="58" height="30" rx="4" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="169" y="150" text-anchor="middle" class="small" style="fill:var(--ink)">Arg1</text>
+          <path d="M160 72 L160 124 M152 124 L168 124" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M180 128 L180 76 M172 76 L188 76" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M218 150 C236 150 240 70 252 70 C264 70 266 150 276 150 C286 150 290 92 300 92 C308 92 310 150 316 150" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="252" cy="70" r="4" fill="var(--blue)"/><circle cx="300" cy="92" r="4" fill="var(--green)"/>
+        </svg>
+      </a>
+      <div>
+        <h3><a href="projects/macrophage.html">Why macrophages commit to one fate</a></h3>
+        <div class="status">Nonlinear dynamics. Processes, 2026.</div>
+        <p>Macrophages split L-arginine between iNOS, which drives inflammation, and Arg1, which drives repair. A cybernetic model, in which each cell allocates limited resources between the two branches, makes the cell bistable. A population balance model then shows how a population splits into inflammatory and repair-like cells.</p>
+        <a class="more" href="projects/macrophage.html">How it works</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="thumb fig" href="projects/fluids.html" aria-label="Fluid dynamics project">
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          <path d="M10 60 L110 60 C140 60 150 92 170 92 C190 92 200 60 230 60 L310 60" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <path d="M10 140 L110 140 C140 140 150 108 170 108 C190 108 200 140 230 140 L310 140" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <g fill="none" stroke="var(--blue)" stroke-width="1.3" stroke-opacity="0.8">
+            <path d="M14 80 L120 80 C150 80 155 96 170 96 C185 96 195 80 230 80 L306 80"/>
+            <path d="M14 100 L306 100"/>
+            <path d="M14 120 L120 120 C150 120 155 104 170 104 C185 104 195 120 230 120 L306 120"/>
+          </g>
+          <path d="M226 132 C212 132 210 118 222 116 C234 114 240 126 232 132" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+          <path d="M226 68 C212 68 210 82 222 84 C234 86 240 74 232 68" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+          <ellipse cx="244" cy="137" rx="10" ry="3.5" fill="var(--green)" fill-opacity="0.7"/>
+        </svg>
+      </a>
+      <div>
+        <h3><a href="projects/fluids.html">Earlier work in fluid mechanics</a></h3>
+        <div class="status">Computational fluid dynamics and molecular dynamics, 2020 to 2023.</div>
+        <p>Blood flow and clot growth in narrowed arteries, flow past a rotating elliptic cylinder in a channel, and the bulk viscosity of nitrogen gas from molecular dynamics.</p>
+        <a class="more" href="projects/fluids.html">Read more</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="publications" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Publications</h2>
+    <ol class="pubs" reversed>
+      <li>
+        <div class="year">2026</div>
+        <div>
+          <div class="title">Solving high-dimensional population balance equations via dynamics-preserving autoencoders</div>
+          <div class="meta"><b>P. Gupta</b>, S. Verma, A. Grama, D. Ramkrishna. <i>bioRxiv</i> preprint.</div>
+          <div class="plinks"><a href="https://doi.org/10.64898/2026.08.09.743783">Preprint</a><a href="projects/autoencoder.html">Project page</a></div>
         </div>
-
-        <div class="card">
-          <div class="card-subtitle">CYBERNETIC CONTROL</div>
-          <div class="card-title">Macrophage Metabolic Allocation</div>
-          <p>Formulated continuous cybernetic models of the L-arginine competition between iNOS (M1 inflammatory) and Arg1 (M2 tissue repair), explaining bistability and multi-attractor regimes.</p>
-          <div class="tag-container">
-            <span class="tag">Nonlinear Dynamics</span>
-            <span class="tag">Bifurcation</span>
-            <span class="tag">Immunometabolism</span>
-          </div>
+      </li>
+      <li>
+        <div class="year">2026</div>
+        <div>
+          <div class="title">Behind macrophage polarization in wound healing: a mathematical quest</div>
+          <div class="meta"><b>P. Gupta</b>, D. Ramkrishna. <i>Processes</i> 14(5), 790.</div>
+          <div class="plinks"><a href="https://doi.org/10.3390/pr14050790">Paper</a><a href="https://github.com/pgvsec/processes_codes">Code</a><a href="projects/macrophage.html">Project page</a></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Publications -->
-    <section>
-      <div class="section-header">
-        <div class="section-title"><i class="fa-solid fa-book-bookmark"></i> Publications</div>
-        <a href="https://scholar.google.com/citations?user=El1jQOUAAAAJ&hl=en" target="_blank" class="tag tag-link">View Full Citation Index</a>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Behind Macrophage Polarization in Wound Healing: A Mathematical Quest</div>
-        <div class="pub-authors"><strong>Gupta, P.</strong>, & Ramkrishna, D.</div>
-        <div class="pub-journal">Processes, 14(5), 790 (2026)</div>
-        <div class="tag-container">
-          <a class="tag tag-link" href="https://www.mdpi.com/2227-9717/14/5/790" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Paper DOI</a>
-          <a class="tag tag-link" href="https://github.com/pgvsec/processes_codes" target="_blank"><i class="fa-brands fa-github"></i> Simulation Code</a>
+      </li>
+      <li>
+        <div class="year">2023</div>
+        <div>
+          <div class="title">Effect of confinement on flow around a rotating elliptic cylinder in laminar flow regime</div>
+          <div class="meta"><b>P. Gupta</b>, S. Panda, A. K. Sahu, D. Kumar. <i>ASME Journal of Fluids Engineering</i> 145(10), 101301.</div>
         </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Solving High-Dimensional Population Balance Equations via Dynamics-Preserving Autoencoders</div>
-        <div class="pub-authors"><strong>Gupta, P.</strong>, & Ramkrishna, D.</div>
-        <div class="pub-journal">Under Review (2026)</div>
-        <div class="tag-container">
-          <span class="tag">Preprint Available</span>
+      </li>
+      <li>
+        <div class="year">2022</div>
+        <div>
+          <div class="title">On the estimation of bulk viscosity of dilute nitrogen gas using equilibrium molecular dynamics approach</div>
+          <div class="meta">B. Sharma, R. Kumar, <b>P. Gupta</b>, S. Pareek, A. Singh. <i>Physics of Fluids</i> 34(5).</div>
         </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">Effect of Confinement on Flow Around a Rotating Elliptic Cylinder in Laminar Flow Regime</div>
-        <div class="pub-authors"><strong>Gupta, P.</strong>, Panda, S., Sahu, A. K., & Kumar, D.</div>
-        <div class="pub-journal">ASME. Journal of Fluids Engineering, 145(10): 101301 (2023)</div>
-        <div class="tag-container">
-          <span class="tag">Computational Fluid Dynamics</span>
+      </li>
+      <li>
+        <div class="year">2022</div>
+        <div>
+          <div class="title">Thrombosis modelling in a stenosed artery</div>
+          <div class="meta"><b>P. Gupta</b>, R. Kumar, S. Panda, M. Riyan. <i>Proceedings of the Conference on Fluid Mechanics and Fluid Power</i>, 633–642. Springer Nature Singapore.</div>
         </div>
-      </div>
+      </li>
+    </ol>
 
-      <div class="pub-item">
-        <div class="pub-title">On the estimation of bulk viscosity of dilute nitrogen gas using equilibrium molecular dynamics approach</div>
-        <div class="pub-authors">Sharma, B., Kumar, R., <strong>Gupta, P.</strong>, Pareek, S., & Singh, A.</div>
-        <div class="pub-journal">Physics of Fluids, 34(5) (2022)</div>
-        <div class="tag-container">
-          <span class="tag">Molecular Dynamics</span>
-        </div>
-      </div>
-    </section>
+    <h3>Talks and posters</h3>
+    <ul class="pubs">
+      <li><div class="year">2026</div><div>Role of cybernetic oversight in shaping macrophage population heterogeneity. <span class="meta">AIChE Annual Meeting.</span></div></li>
+      <li><div class="year">2026</div><div>Modeling macrophage polarization in wounds: a heterogeneity perspective. <span class="meta">ISMB, Washington DC.</span></div></li>
+      <li><div class="year">2025</div><div>Physics-informed neural networks for population balance modeling of macrophage polarization. <span class="meta">8th International Conference on Population Balance Modeling, Purdue.</span></div></li>
+      <li><div class="year">2025</div><div>Cybernetic modeling of the L-arginine pathway in macrophages during wound healing. <span class="meta">GLBIO, University of Minnesota.</span></div></li>
+    </ul>
+  </section>
 
-    <!-- Experience Timeline -->
-    <section>
-      <div class="section-header">
-        <div class="section-title"><i class="fa-solid fa-timeline"></i> Experience & Education</div>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="card-title">PhD Candidate in Chemical Engineering</div>
-          <div class="card-subtitle">Purdue University · 2023 – Present</div>
-          <p>Advisor: Prof. Doraiswami Ramkrishna. Research in high-dimensional population balances, cybernetics, and single-cell gene regulatory networks.</p>
-        </div>
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <ul class="timeline">
+      <li><div class="when">2023 – now</div><div><div class="what">PhD candidate, Chemical Engineering</div><div class="where">Purdue University. Advisor: Prof. Doraiswami Ramkrishna.</div></div></li>
+      <li><div class="when">2022 – 2023</div><div><div class="what">Project associate, Aerospace Engineering</div><div class="where">IIT Kanpur. Blood flow, fluid–structure interaction and clot growth in diseased arteries.</div></div></li>
+      <li><div class="when">2021</div><div><div class="what">Summer research intern, Aerospace Engineering</div><div class="where">IIT Kanpur. Molecular dynamics estimates of the bulk viscosity of nitrogen.</div></div></li>
+      <li><div class="when">2018 – 2022</div><div><div class="what">B.Tech, Chemical Engineering</div><div class="where">NIT Rourkela. Ranked first in the department.</div></div></li>
+    </ul>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="card-title">Project Associate</div>
-          <div class="card-subtitle">IIT Kanpur · Dept. of Aerospace Engineering · 2022 – 2023</div>
-          <p>Conducted fluid-structure interaction (FSI) and CFD modeling of thrombosis in stenosed coronary and pulmonary arteries; OpenFOAM simulations on supercomputer "Param Sanganak".</p>
-        </div>
+    <h3>Methods and tools</h3>
+    <dl class="skills">
+      <dt>Modeling</dt>
+      <dd>Nonlinear dynamics and bifurcation analysis, population balance equations, stochastic simulation, parameter estimation.</dd>
+      <dt>Machine learning</dt>
+      <dd>Graph neural networks, autoencoders for reduced-order modeling, physics-informed neural networks.</dd>
+      <dt>Computing</dt>
+      <dd>Python and PyTorch, MATLAB, R (Seurat, Monocle), C, Bash and Slurm on HPC clusters, ANSYS Fluent, LAMMPS.</dd>
+    </dl>
+  </section>
+</main>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="card-title">B.Tech in Chemical Engineering</div>
-          <div class="card-subtitle">NIT Rourkela · 2018 – 2022</div>
-          <p>Graduated ranked 1st in the Department of Chemical Engineering. Undergraduate thesis in bluff-body hydrodynamic flows.</p>
-        </div>
-      </div>
-    </section>
+<footer>Prateek Gupta, Purdue University. Last updated December 2026.</footer>
 
-    <!-- Technical Toolkit -->
-    <section>
-      <div class="section-header">
-        <div class="section-title"><i class="fa-solid fa-terminal"></i> Technical Stack</div>
-      </div>
-      <div class="grid grid-2">
-        <div class="skills-block">
-          <h3>Methodologies</h3>
-          <div class="tag-container">
-            <span class="tag">Population Balance Models</span>
-            <span class="tag">Gene Regulatory Networks</span>
-            <span class="tag">Physics-Informed Neural Networks</span>
-            <span class="tag">Reduced-Order Modeling</span>
-            <span class="tag">Bifurcation Analysis</span>
-            <span class="tag">Fluid-Structure Interaction</span>
-          </div>
-        </div>
-
-        <div class="skills-block">
-          <h3>Tools & Compute</h3>
-          <div class="tag-container">
-            <span class="tag">MATLAB</span>
-            <span class="tag">Python (PyTorch)</span>
-            <span class="tag">R (Seurat / Monocle)</span>
-            <span class="tag">C / C++</span>
-            <span class="tag">Bash & Slurm HPC</span>
-            <span class="tag">OpenFOAM</span>
-            <span class="tag">ANSYS Fluent</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <p>Prateek Gupta &copy; 2026 · Designed with dynamic phase-space kinetics</p>
-  </footer>
-
-  <!-- Script: Interactive Bistable Vector Field Simulation -->
-  <script>
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-    const numParticles = 140;
-
-    function resize() {
-      width = canvas.width = canvas.parentElement.offsetWidth;
-      height = canvas.height = canvas.parentElement.offsetHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-
-      reset() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = 0;
-        this.vy = 0;
-        this.life = Math.random() * 200 + 100;
-        this.maxLife = this.life;
-        this.color = Math.random() > 0.5 ? 'rgba(56, 189, 248,' : 'rgba(129, 140, 248,';
-      }
-
-      update() {
-        // Bistable Attractor drift field
-        const targetX1 = width * 0.35;
-        const targetY1 = height * 0.55;
-        const targetX2 = width * 0.75;
-        const targetY2 = height * 0.40;
-
-        const d1 = Math.hypot(targetX1 - this.x, targetY1 - this.y);
-        const d2 = Math.hypot(targetX2 - this.x, targetY2 - this.y);
-
-        const force = 0.0006;
-        if (d1 < d2) {
-          this.vx += (targetX1 - this.x) * force - this.vy * 0.04;
-          this.vy += (targetY1 - this.y) * force + this.vx * 0.04;
-        } else {
-          this.vx += (targetX2 - this.x) * force + this.vy * 0.03;
-          this.vy += (targetY2 - this.y) * force - this.vx * 0.03;
-        }
-
-        this.x += this.vx;
-        this.y += this.vy;
-        this.vx *= 0.98;
-        this.vy *= 0.98;
-        this.life--;
-
-        if (this.life <= 0 || this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-          this.reset();
-        }
-      }
-
-      draw() {
-        const alpha = (this.life / this.maxLife) * 0.6;
-        ctx.fillStyle = `${this.color}${alpha})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < numParticles; i++) {
-      particles.push(new Particle());
-    }
-
-    function animate() {
-      ctx.fillStyle = 'rgba(11, 15, 25, 0.2)';
-      ctx.fillRect(0, 0, width, height);
-
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
+<script src="assets/portrait.js"></script>
 </body>
 </html>
